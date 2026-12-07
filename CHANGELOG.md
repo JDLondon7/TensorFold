@@ -4,6 +4,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- GLM-5.3-Flash on CUDA, TP=2: opt-in `TF_GLM_PREFILL_TRACE=PATH` writes a per-rank cold-prefill stage ledger (attention, experts, MTP, exchanges, host gaps); tokens are unchanged, and unset keeps the untraced launches (#5418).
+
 - Caches: rollback and request reset no longer clear or copy cache capacity nothing reads (DeepSeek-V4.1 snapshot rollback backs up only pending ring rows; Flash Next and Nemotron CUDA leave unread KV capacity uncleared), so the cost scales with tokens used; outputs are unchanged (#4517).
 
 - Ripple-65B (`ricursive`) on CUDA: support structured output (`response_format`) and forced tool calls via GPU grammar masking (#5363, fixes #5252). Thanks to @jrb-ai.
